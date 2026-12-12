@@ -4,20 +4,13 @@ pipeline {
     stages {
         stage('Gracze online') {
             steps {
-                powershell '''
-$ErrorActionPreference = "Stop"
+                powershell './steam/gracze.ps1'
+            }
+        }
 
-$appid = 730
-$url = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=$appid"
-
-$response = Invoke-RestMethod `
-    -Uri $url `
-    -UseBasicParsing `
-    -TimeoutSec 20
-
-Write-Output "Gra: $appid"
-Write-Output "Liczba graczy online: $($response.response.player_count)"
-'''
+        stage('Nowosci od tworcow') {
+            steps {
+                powershell './steam/nowosci.ps1'
             }
         }
     }
