@@ -21,3 +21,4 @@ Write-Output "Liczba graczy online: $($response.response.player_count)"
             }
         }
     }
+}
